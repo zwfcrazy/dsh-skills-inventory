@@ -112,7 +112,7 @@ export function apply(ctx: Context): void {
     return out
   }
 
-  ctx.effect(() => (ctx.root as any).connection.rpc.handle('/skills-inventory', async (endpoint: string, payload: unknown) => {
+  ctx.effect(() => (ctx as any).connection.rpc.handle('/skills-inventory', async (endpoint: string, payload: unknown) => {
     if (endpoint === 'list') return { ok: true as const, value: await handleList(payload) }
     if (endpoint === 'get') return { ok: true as const, value: await handleGet(payload) }
     return {
